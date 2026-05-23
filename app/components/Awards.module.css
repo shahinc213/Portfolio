@@ -1,0 +1,221 @@
+.section {
+  padding: 10rem 0;
+  background-color: #010101;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.header {
+  margin-bottom: 6rem;
+  margin-left: 2rem;
+}
+
+.subLabel {
+  color: #8892b0;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.mainTitle {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #f8fafc;
+}
+
+.awardsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 0 2rem;
+}
+
+.awardCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem 4rem;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(25px);
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.awardCard:hover {
+  border-color: var(--award-accent-alpha);
+  box-shadow: 0 30px 60px -20px var(--award-accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-5px);
+}
+
+/* Accent top-left glowing indicator */
+.cardGlow {
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, var(--award-accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
+  transition: opacity 0.5s ease;
+}
+
+.awardCard:hover .cardGlow {
+  opacity: 0.6;
+}
+
+/* Badge wrapper with spinning border or glowing concentric circles */
+.badgeContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  z-index: 2;
+}
+
+.badgeRing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px dashed var(--award-accent-alpha-30);
+  animation: spin 20s linear infinite;
+  transition: all 0.5s ease;
+}
+
+.awardCard:hover .badgeRing {
+  border-color: var(--award-accent);
+  border-style: solid;
+  transform: scale(1.1);
+  box-shadow: 0 0 25px var(--award-accent-glow);
+}
+
+.badgeCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--award-accent);
+  filter: drop-shadow(0 0 12px var(--award-accent-glow));
+  z-index: 1;
+  transition: all 0.5s ease;
+}
+
+.awardCard:hover .badgeCenter {
+  background: var(--award-accent-alpha-15);
+  transform: scale(1.05);
+}
+
+/* Content styling */
+.contentArea {
+  position: relative;
+  z-index: 2;
+}
+
+.awardTitle {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.02em;
+  transition: color 0.4s ease;
+}
+
+.awardCard:hover .awardTitle {
+  color: #ffffff;
+}
+
+.awardOrg {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--award-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.awardDesc {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #94a3b8;
+  margin: 0;
+  font-weight: 400;
+  max-width: 800px;
+}
+
+/* Monospace ghost numbering on the right */
+.ghostNum {
+  font-family: monospace;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.02);
+  user-select: none;
+  z-index: 1;
+  transition: all 0.5s ease;
+}
+
+.awardCard:hover .ghostNum {
+  color: var(--award-accent-alpha-15);
+  transform: scale(1.05) translateX(-5px);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 968px) {
+  .awardCard {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem;
+    text-align: center;
+  }
+  
+  .badgeContainer {
+    margin: 0 auto;
+  }
+
+  .contentArea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ghostNum {
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    font-size: 3rem;
+  }
+}

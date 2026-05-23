@@ -1,0 +1,313 @@
+/* ═══════════════════════════════════════════════════
+   EDUCATION — Open-Line Table Design
+   No cards. Typographic rows. Hover-expand details.
+═══════════════════════════════════════════════════ */
+
+.section {
+  padding: 8rem 0 10rem;
+  background: #010101;
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Header ─────────────────────────────── */
+
+.header { 
+  margin-bottom: 4rem; 
+  margin-left: 2rem;
+}
+
+.subLabel {
+  display: block;
+  color: rgba(136, 146, 176, 0.7);
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.mainTitle {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #f8fafc;
+}
+
+/* ─── Column labels ──────────────────────── */
+
+.colLabels {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 1fr 11rem 2.5rem;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 1.5rem 0.9rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 0;
+}
+
+.colLabels span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(136, 146, 176, 0.4);
+}
+
+/* ─── Rows ───────────────────────────────── */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Single Row ─────────────────────────── */
+
+.row {
+  position: relative;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: background 0.35s ease;
+}
+
+.row:hover,
+.rowActive {
+  background: rgba(255,255,255,0.025);
+}
+
+/* Left accent bar — slides in on hover */
+.accentBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color);
+  box-shadow:
+    0 0 8px var(--color),
+    0 0 20px color-mix(in srgb, var(--color) 50%, transparent);
+  border-radius: 0 2px 2px 0;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.row:hover .accentBar,
+.rowActive .accentBar {
+  transform: scaleY(1);
+}
+
+/* ─── Row grid ───────────────────────────── */
+
+.rowGrid {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 1fr 11rem 2.5rem;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.8rem 1.5rem;
+}
+
+/* ─── Index ──────────────────────────────── */
+
+.rowIndex {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color);
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+  transition: opacity 0.3s ease;
+}
+
+.row:hover .rowIndex { opacity: 1; }
+
+/* ─── Degree column ──────────────────────── */
+
+.degreeCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.degreeText {
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  font-weight: 700;
+  color: rgba(235, 240, 255, 0.85);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  transition: color 0.3s ease;
+}
+
+.row:hover .degreeText,
+.rowActive .degreeText {
+  color: #ffffff;
+}
+
+/* Expand panel */
+.expandedDesc {
+  overflow: hidden;
+}
+
+.descText {
+  font-size: 0.88rem;
+  color: rgba(180, 190, 215, 0.65);
+  line-height: 1.8;
+  margin: 1rem 0 0.8rem;
+  max-width: 460px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-bottom: 0.5rem;
+}
+
+.tag {
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color);
+  padding: 0.22rem 0.65rem;
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--color) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color) 22%, transparent);
+}
+
+/* ─── Institution column ─────────────────── */
+
+.institutionText {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  color: rgba(235, 240, 255, 0.8);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+}
+
+.row:hover .institutionText {
+  color: var(--color);
+}
+
+/* ─── Period column ──────────────────────── */
+
+.periodCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.periodText {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(180, 190, 215, 0.5);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  padding: 0.2rem 0.65rem;
+  border-radius: 50px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color);
+  background: color-mix(in srgb, var(--color) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color) 25%, transparent);
+}
+
+.statusPill::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 5px var(--color);
+}
+
+/* ─── Arrow ──────────────────────────────── */
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: rgba(255,255,255,0.15);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.row:hover .arrow {
+  color: var(--color);
+  transform: translateX(3px) translateY(-3px);
+}
+
+/* ─── Responsive ─────────────────────────── */
+
+@media (max-width: 900px) {
+  .colLabels {
+    display: none;
+  }
+
+  .rowGrid {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 0.5rem 1rem;
+    padding: 1.5rem 0.5rem;
+  }
+
+  .rowIndex {
+    grid-row: 1;
+    grid-column: 1;
+    font-size: 0.85rem;
+  }
+
+  .degreeCol {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .institutionText {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .periodCol {
+    grid-row: 3;
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+
+  .arrow {
+    display: none;
+  }
+}

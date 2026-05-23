@@ -1,0 +1,113 @@
+/* ═══════════════════════════════════════════════════
+   FOOTER — Clean Professional Bar
+═══════════════════════════════════════════════════ */
+
+.footer {
+  position: relative;
+  background: #010101;
+  padding: 2rem 0;
+}
+
+/* Top gradient accent line */
+.topLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(6, 182, 212, 0.5) 25%,
+    rgba(127, 90, 240, 0.5) 75%,
+    transparent 100%
+  );
+}
+
+/* 3-column bar: logo | copy | socials */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 4rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ─── Logo ───────────────────────────────── */
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #f8fafc;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.logo:hover { opacity: 0.75; }
+
+.dot { color: var(--accent-cyan); }
+
+/* ─── Copyright ──────────────────────────── */
+
+.copy {
+  font-size: 0.78rem;
+  color: rgba(136, 146, 176, 0.55);
+  letter-spacing: 0.04em;
+  text-align: center;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ─── Socials ────────────────────────────── */
+
+.socials {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.socialBtn {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(200, 210, 230, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.socialBtn:hover {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.32);
+  color: var(--accent-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(6, 182, 212, 0.2);
+}
+
+/* ─── Responsive ─────────────────────────── */
+
+@media (max-width: 640px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    padding: 0 2rem;
+    gap: 1rem;
+  }
+
+  .copy {
+    grid-column: 1 / -1;
+    order: 3;
+    text-align: center;
+  }
+
+  .socials { justify-content: flex-end; }
+}

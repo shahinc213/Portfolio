@@ -1,0 +1,131 @@
+.projects {
+  padding: 15rem 0;
+  /* Full width means padding only top/bottom */
+  position: relative;
+  z-index: 10;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sectionHeader {
+  margin-bottom: 8rem;
+}
+
+.title {
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 900;
+  color: var(--foreground);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.title span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.2);
+}
+
+.projectList {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Full width bands */
+.projectBand {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 8rem 0;
+  border-top: 1px solid var(--border);
+  transition: all 0.5s ease;
+}
+
+.projectBand:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.projectBand:hover {
+  filter: brightness(1.2);
+}
+
+.bandContent {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.bandTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.projectTitle {
+  font-size: clamp(3rem, 6vw, 6rem);
+  color: var(--foreground);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.link {
+  color: var(--foreground);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.link:hover {
+  background: var(--foreground);
+  color: var(--background);
+  transform: translateY(-5px);
+  box-shadow: var(--glow-cyan);
+}
+
+.description {
+  color: var(--text-light);
+  font-size: 1.4rem;
+  line-height: 1.6;
+  font-weight: 300;
+  max-width: 800px;
+  margin-bottom: 4rem;
+}
+
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.tech {
+  font-size: 1rem;
+  color: var(--accent-cyan);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.8rem 1.5rem;
+  border-radius: 30px;
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

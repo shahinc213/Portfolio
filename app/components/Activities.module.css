@@ -1,0 +1,362 @@
+/* ═══════════════════════════════════════════════════
+   BEYOND CODE — Activities Section
+   Aurora Glass Cards with Ghost Numbers
+═══════════════════════════════════════════════════ */
+
+.section {
+  padding: 8rem 0 12rem;
+  background: #010101;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dot grid */
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Bottom ambient glow */
+.section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 45%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(127, 90, 240, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Header ─────────────────────────────────────── */
+
+.header {
+  margin-bottom: 5rem;
+  margin-left: 2rem;
+}
+
+.subLabel {
+  display: block;
+  color: rgba(136, 146, 176, 0.75);
+  font-size: 0.78rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+}
+
+.mainTitle {
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #f8fafc;
+}
+
+/* ─── Cards List ─────────────────────────────────── */
+
+.cardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ─── Card ───────────────────────────────────────── */
+
+.card {
+  position: relative;
+  width: 87%;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(10, 10, 20, 0.85);
+  border-radius: 20px;
+  padding: 2.2rem 3rem;
+  overflow: hidden;
+  cursor: pointer;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.055);
+  transition: box-shadow 0.4s ease, background 0.4s ease, transform 0.3s ease;
+}
+
+.card:hover {
+  background: rgba(14, 14, 26, 0.95);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 80px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.cardActive {
+  background: rgba(14, 14, 26, 0.98);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 24px 80px rgba(0, 0, 0, 0.5),
+    0 0 120px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+/* Gradient border overlay */
+.glowBorder {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-alt), var(--accent));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glowBorderActive {
+  opacity: 1;
+}
+
+/* Inner ambient glow blob */
+.cardGlow {
+  position: absolute;
+  top: -40%;
+  right: -5%;
+  width: 55%;
+  height: 180%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 0;
+}
+
+.cardGlowActive {
+  opacity: 1;
+}
+
+/* Ghost number — its own grid column, never overlaps */
+.ghostNum {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 25%, transparent);
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+  transition: -webkit-text-stroke-color 0.4s ease;
+  flex-shrink: 0;
+  width: 5rem;
+}
+
+.cardActive .ghostNum {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* ─── Card Content ───────────────────────────────── */
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3-column grid: [number] [title] [role+btn] — zero overlap possible */
+.cardTop {
+  display: grid;
+  grid-template-columns: 5rem 1fr auto;
+  align-items: center;
+  gap: 4rem;
+}
+
+.cardLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.typeBadge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.orgName {
+  font-size: clamp(1.3rem, 2.4vw, 2.2rem);
+  font-weight: 800;
+  color: #f0f4ff;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0;
+  transition: color 0.3s ease;
+  line-height: 1.1;
+}
+
+.card:hover .orgName,
+.cardActive .orgName {
+  color: #ffffff;
+}
+
+.cardRight {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* Role pill */
+.rolePill {
+  display: inline-block;
+  padding: 0.45rem 1.3rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover .rolePill,
+.cardActive .rolePill {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Expand button */
+.expandBtn {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent);
+  font-size: 1.4rem;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.card:hover .expandBtn,
+.cardActive .expandBtn {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* ─── Description Accordion ──────────────────────── */
+
+.descPanel {
+  overflow: hidden;
+}
+
+.descInner {
+  display: flex;
+  gap: 1.8rem;
+  /* indent to align under the title (number col width + gap) */
+  padding: 1.5rem 0 0.5rem calc(5rem + 2rem);
+  align-items: flex-start;
+}
+
+.descLine {
+  flex-shrink: 0;
+  width: 2px;
+  min-height: 100%;
+  align-self: stretch;
+  background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent-alt) 60%, transparent), transparent);
+  border-radius: 2px;
+}
+
+.descText {
+  color: rgba(185, 195, 220, 0.85);
+  font-size: 0.98rem;
+  line-height: 1.85;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* ─── Responsive ─────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .card {
+    padding: 1.8rem 1.2rem;
+    width: 100%;
+  }
+
+  .cardTop {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    position: relative;
+  }
+
+  .ghostNum {
+    position: absolute;
+    top: -0.2rem;
+    right: 0;
+    font-size: 2.2rem;
+    width: auto;
+    opacity: 0.12;
+  }
+
+  .cardLeft {
+    width: 100%;
+    padding-right: 3rem;
+  }
+
+  .orgName {
+    font-size: 1.25rem;
+  }
+
+  .cardRight {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 0.8rem;
+    margin-top: 0.2rem;
+  }
+
+  .expandBtn {
+    position: absolute;
+    top: 0.4rem;
+    right: 0;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.1rem;
+  }
+
+  .descInner {
+    padding: 1.25rem 0 0.5rem 0;
+  }
+}
